@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A letter for Lamia ❤️</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+:root{--wine:#7e1f3a;--ink:#43282f;--cream:#fff9f0;--gold:#e2bd7e;--script:'Great Vibes','Snell Roundhand',cursive;--serif:'Cormorant Garamond',Georgia,serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;background:radial-gradient(ellipse at 50% 15%,#7a3049 0,#35162a 50%,#150a12 100%) fixed;color:var(--ink);font-family:var(--serif);overflow-x:hidden}
+#hearts{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:20}
+.heart{position:absolute;bottom:-40px;color:#f29aaa;animation:float linear forwards}
+@keyframes float{0%{transform:translate(0,0) rotate(-10deg);opacity:0}12%{opacity:.75}100%{transform:translate(var(--drift),-110vh) rotate(20deg);opacity:0}}
+
+/* cover with envelope */
+#cover{display:none;min-height:100vh;min-height:100svh;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px 16px;color:#fff2ea;transition:opacity .6s}
+.js #cover{display:flex}
+.js #letterPage{display:none}
+.kicker{font-size:13px;letter-spacing:.3em;text-transform:uppercase;color:#eec3b4}
+h1{font-family:var(--script);font-weight:400;font-size:clamp(58px,16vw,96px);line-height:1.2;text-shadow:0 4px 24px #0006}
+.sub{font-style:italic;font-size:19px;color:#efd3cc}
+#envelope{--w:min(440px,88vw);position:relative;width:var(--w);height:calc(var(--w) * .66);margin:clamp(125px,20vh,165px) 0 34px;border:0;background:none;cursor:pointer;perspective:1000px;animation:bob 4s ease-in-out infinite;-webkit-tap-highlight-color:transparent;font-family:var(--serif)}
+#envelope:focus-visible{outline:2px dashed var(--gold);outline-offset:14px}
+@keyframes bob{50%{transform:translateY(-9px)}}
+#envelope>span{position:absolute;display:block}
+.back{inset:0;background:#c99b85;border-radius:10px;box-shadow:0 30px 50px #0009}
+.paper{left:6%;right:6%;top:7%;height:86%;background:var(--cream);border-radius:6px;z-index:2;transition:transform 1s cubic-bezier(.3,.8,.3,1) .75s;padding-top:9%;color:var(--wine)}
+.paper i{font:400 clamp(30px,8vw,40px) var(--script);font-style:normal}
+.side{inset:0;z-index:3;border-radius:10px;background:linear-gradient(90deg,#f1d5c0,#e9c8b2);clip-path:polygon(0 0,50% 56%,100% 0,100% 100%,0 100%)}
+.bottom{inset:0;z-index:3;border-radius:10px;background:linear-gradient(0deg,#f8e3d1,#efd2bd);clip-path:polygon(0 100%,50% 46%,100% 100%)}
+.flap{left:0;top:0;width:100%;height:60%;z-index:4;transform-origin:top;transition:transform .8s ease .2s,z-index 0s .6s;filter:drop-shadow(0 5px 5px #5b2a3040)}
+.flap::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#f3d8c4,#fcebdc);clip-path:polygon(0 0,100% 0,52% 98%,50% 100%,48% 98%)}
+.seal{left:50%;top:60%;z-index:5;width:72px;height:72px;margin:-36px 0 0 -36px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#d65a70,#8d1f38 65%,#6d1129);box-shadow:0 5px 12px #4a0f1f80,inset 0 0 0 5px #ffffff1c;color:#ffe4d9;font:italic 700 34px/70px var(--serif);border:1px solid var(--gold);transition:opacity .35s,transform .35s;animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 12px #e2bd7e2e,0 5px 12px #4a0f1f80}}
+#envelope.open{animation:none}
+.open .seal{opacity:0;transform:scale(1.6)}
+.open .flap{transform:rotateX(180deg);z-index:1}
+.open .paper{transform:translateY(-58%)}
+.hint{font-style:italic;font-size:19px;color:#f7ddd3}
+#cover.leaving{opacity:0}
+
+/* letter */
+#letterPage{max-width:680px;margin:auto;padding:36px 16px 50px;animation:rise .9s ease both}
+.js #letterPage.show{display:block}
+@keyframes rise{from{opacity:0;transform:translateY(40px)}}
+.card{background:var(--cream);border-radius:8px;padding:clamp(30px,7vw,60px) clamp(22px,7vw,64px);box-shadow:0 30px 60px #0008,inset 0 0 0 10px var(--cream),inset 0 0 0 11px var(--gold);font-size:clamp(19px,4.8vw,21px);line-height:1.65}
+.card h2{font:400 clamp(40px,11vw,54px)/1.3 var(--script);color:var(--wine);text-align:center;margin-bottom:18px}
+.card p{margin-bottom:17px}
+.card .quote{text-align:center;font-style:italic;color:var(--wine);font-size:1.2em;border-block:1px solid var(--gold);padding:18px 4px;margin:26px 0}
+.card .strong{font-weight:700;color:var(--wine);text-align:center}
+.signature{text-align:right;color:var(--wine);margin-top:28px;font-style:italic}
+.signature span{display:block;font:400 46px/1.2 var(--script);font-style:normal}
+#memories{margin-top:38px;text-align:center;color:#fff0e7}
+#memories h3{font:400 44px var(--script);margin-bottom:18px}
+#gallery{display:flex;flex-wrap:wrap;justify-content:center;gap:18px}
+#gallery figure{background:#fff;padding:9px 9px 30px;width:calc(50% - 9px);max-width:260px;box-shadow:0 12px 25px #0007;transform:rotate(-2deg)}
+#gallery figure:nth-child(even){transform:rotate(2deg)}
+#gallery img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block}
+.actions{display:flex;flex-direction:column;align-items:center;gap:16px;margin-top:34px}
+.actions button{font:italic 700 19px var(--serif);cursor:pointer;border-radius:40px;padding:12px 28px}
+#love{background:linear-gradient(135deg,#d65a70,#8d1f38);color:#fff;border:1px solid var(--gold);box-shadow:0 8px 20px #0006}
+#again{background:none;color:#f1d3ca;border:1px solid #f1d3ca66}
+#reply{color:#ffe9e0;font:400 36px var(--script);min-height:50px;text-align:center}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<script>document.documentElement.className='js'</script>
+</head>
+<body>
+<div id="hearts" aria-hidden="true"></div>
+
+<main id="cover">
+  <div class="kicker">A little surprise, made with love</div>
+  <h1>For Lamia</h1>
+  <p class="sub">Our next chapter begins · 2027</p>
+  <button id="envelope" type="button" aria-label="Open Yossef's letter to Lamia">
+    <span class="back"></span>
+    <span class="paper"><i>My dear Lamia</i></span>
+    <span class="side"></span>
+    <span class="bottom"></span>
+    <span class="flap"></span>
+    <span class="seal">L</span>
+  </button>
+  <p class="hint">Tap the envelope, my girl ♥</p>
+</main>
+
+<article id="letterPage">
+  <div class="card">
+    <h2 tabindex="-1" id="title">My dear Lamia,</h2>
+    <p>Hey, my girl. ❤️</p>
+    <p>I just want you to know that these have been the best six months I've ever had in my life. Having you by my side is honestly one of the greatest gifts I've ever received, and I wouldn't trade what we have for anything in this world.</p>
+    <p>I love everything about you, every little detail, your personality, your smile, your way of talking, and even the smallest things you probably don't notice about yourself. You make ordinary days feel special just by being part of them.</p>
+    <p>Jwzna bzaf des moments s3ab had el 3am m3a b3d, but despite everything, I'm so glad that we both mzalna m3a b3d w matfar9nach. We've had our difficult moments, but we've also learned, grown, and made memories that I'll always cherish. And honestly, every challenge we've overcome makes what we have even more precious to me.</p>
+    <p>I love you soo much, and I genuinely enjoy every conversation we have, no matter how simple or random it is. Talking to you is something I never get tired of, and I miss you so much ki mnkonch m3ak. Sometimes, I just wish I could skip the distance and spend every little moment with you.</p>
+    <p>Mhm, happy new year m3a b3d, w nchalh nkmlo kif kif 7tan llmot. I hope 2027 brings you happiness, success, peace, and everything you've ever wished for. I want to be there to celebrate your achievements, support you through difficult days, and remind you that you never have to face anything alone.</p>
+    <p>And I really want you to remember one thing:</p>
+    <p class="quote">“I'll be with u forever and ever, and I'll stand with u and support u 7tan ll mamat.”</p>
+    <p>I'll keep choosing you, appreciating you, and doing my best to make you feel loved.</p>
+    <p>I don't know what the future has planned for us, but I know that I want you to be part of it. I want more months, more years, more memories, more laughs, more silly conversations, and countless New Year's celebrations together.</p>
+    <p>Thank you for being my girl, my happiness, and such a beautiful part of my life.</p>
+    <p class="strong">Happy New Year, my dear Lamia. ❤️</p>
+    <p>Here's to us, to our love, and to every beautiful chapter waiting for us.</p>
+    <p class="strong">I love you soo much, my dear. Forever and ever. ❤️</p>
+    <div class="signature">Yours always,<span>Yossef ♥</span></div>
+  </div>
+
+  <section id="memories" hidden>
+    <h3>Our little memories</h3>
+    <div id="gallery"></div>
+  </section>
+
+  <div class="actions">
+    <button id="love" type="button">Send Yossef some love ♥</button>
+    <div id="reply" role="status"></div>
+    <button id="again" type="button">Close the envelope</button>
+  </div>
+</article>
+
+<script>
+// Photos: put file names between the brackets, e.g. ['photo1.jpg','photo2.jpg']
+const PHOTOS = [];
+
+const $ = id => document.getElementById(id);
+const cover = $('cover'), env = $('envelope'), page = $('letterPage');
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+if (PHOTOS.length) {
+  $('memories').hidden = false;
+  PHOTOS.forEach(src => {
+    const f = document.createElement('figure'), img = new Image();
+    img.src = src; img.alt = 'Our memory';
+    img.onerror = () => f.remove();
+    f.appendChild(img); $('gallery').appendChild(f);
+  });
+}
+
+function heart(delay = 0) {
+  if (calm) return;
+  setTimeout(() => {
+    const h = document.createElement('span');
+    h.className = 'heart'; h.textContent = '♥';
+    h.style.left = Math.random() * 96 + '%';
+    h.style.fontSize = 12 + Math.random() * 22 + 'px';
+    h.style.animationDuration = 4 + Math.random() * 4 + 's';
+    h.style.setProperty('--drift', (Math.random() * 120 - 60) + 'px');
+    h.onanimationend = () => h.remove();
+    $('hearts').appendChild(h);
+  }, delay);
+}
+setInterval(() => { if (!document.hidden) heart(); }, 900);
+
+env.onclick = () => {
+  if (env.classList.contains('open')) return;
+  env.classList.add('open');
+  for (let i = 0; i < 25; i++) heart(i * 80);
+  setTimeout(() => cover.classList.add('leaving'), calm ? 0 : 2300);
+  setTimeout(() => {
+    cover.style.display = 'none';
+    page.classList.add('show');
+    scrollTo(0, 0);
+    $('title').focus({preventScroll: true});
+  }, calm ? 0 : 2900);
+};
+$('love').onclick = () => {
+  for (let i = 0; i < 45; i++) heart(i * 45);
+  $('reply').textContent = 'He loves you more ♥';
+};
+$('again').onclick = () => {
+  page.classList.remove('show');
+  env.classList.remove('open');
+  cover.classList.remove('leaving');
+  cover.style.display = '';
+  $('reply').textContent = '';
+  scrollTo(0, 0);
+};
+</script>
+</body>
+</html>
